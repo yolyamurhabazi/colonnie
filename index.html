@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Colonie de Vacances – EBITECHS</title>
+  <meta name="description" content="Site vitrine simple et moderne pour une colonie de vacances : en-tête, introduction, galerie horizontale, remerciements." />
+
+  <!-- Police Google (optionnel) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f172a;         /* Bleu nuit */
+      --fg:#e2e8f0;         /* Texte clair */
+      --muted:#94a3b8;      /* Texte secondaire */
+      --brand:#22d3ee;      /* Cyan */
+      --brand-2:#a78bfa;    /* Violet */
+      --card:#111827;       /* Cartes */
+      --ring: 0 0 0 2px var(--brand);
+    }
+    .logooo{
+      width: 400px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; background:linear-gradient(180deg, #0b1222, var(--bg)); color:var(--fg); font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";}
+
+    
+    .container{width:min(1100px, 92vw); margin-inline:auto}
+    .section{padding:56px 0}
+    .center{text-align:center}
+
+    
+    header{
+      position:sticky; top:0; z-index:10; backdrop-filter:saturate(1.2) blur(8px);
+      background:rgba(15, 23, 42, .65); border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.4px}
+    .logo{
+      width:38px; height:38px; border-radius:14px; background:
+        radial-gradient(60% 60% at 30% 30%, var(--brand) 0 60%, transparent 61%),
+        radial-gradient(70% 70% at 70% 70%, var(--brand-2) 0 55%, transparent 56%);
+      box-shadow:0 8px 24px rgba(34,211,238,.35), 0 4px 12px rgba(167,139,250,.25);
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+    .cta{display:inline-block; padding:10px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.15);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); color:var(--fg); text-decoration:none; font-weight:600;
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .cta:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(34,211,238,.18)}
+
+   
+    .hero{display:grid; grid-template-columns:1.2fr .8fr; gap:32px; align-items:center}
+    .badge{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; font-size:12px; color:#c7d2fe;
+      background:rgba(167,139,250,.12); border:1px solid rgba(167,139,250,.3)}
+    h1{margin:.2em 0 .4em; font-size: clamp(28px, 5vw, 48px); line-height:1.05; letter-spacing:.3px}
+    p.lead{color:var(--muted); font-size: clamp(14px, 2.4vw, 18px)}
+    .hero-card{
+      background:radial-gradient(120% 120% at 0% 0%, rgba(34,211,238,.12), rgba(167,139,250,.10) 60%, transparent 61%), var(--card);
+      border:1px solid rgba(255,255,255,.06); border-radius:24px; padding:20px; aspect-ratio:4/3; display:grid; place-items:center;
+      position:relative; overflow:hidden;
+    }
+    .glow{position:absolute; inset:auto -40% -40% auto; width:300px; height:300px; filter:blur(40px);
+      background:radial-gradient(closest-side, rgba(34,211,238,.35), rgba(34,211,238,0)); opacity:.6; animation:orbit 12s linear infinite}
+    @keyframes orbit{from{transform:rotate(0) translateX(60px) rotate(0)} to{transform:rotate(360deg) translateX(60px) rotate(-360deg)}}
+
+    
+    .scroller-wrap{position:relative}
+    .scroller{
+      display:grid; grid-auto-flow:column; grid-auto-columns: clamp(240px, 34vw, 360px);
+      gap:16px; padding:12px; margin: 8px 0 4px; overflow-x:auto; overscroll-behavior-x:contain;
+      scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color: rgba(148,163,184,.6) transparent;
+      border-radius:22px; border:1px solid rgba(255,255,255,.06); background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+    }
+    .card{position:relative; border-radius:18px; overflow:hidden; scroll-snap-align:center; border:1px solid rgba(255,255,255,.08); background:#0b1222}
+    .card img{width:100%; height:260px; display:block; object-fit:cover; filter:saturate(1.05) contrast(1.02); transform:scale(1.02);
+      transition: transform .5s ease, filter .4s ease}
+    .card:hover img{transform:scale(1.08); filter:saturate(1.2) contrast(1.05)}
+    .tag{position:absolute; left:10px; top:10px; padding:6px 10px; border-radius:999px; font-size:12px; background:rgba(2,6,23,.65); border:1px solid rgba(255,255,255,.18)}
+    .caption{position:absolute; inset:auto 0 0 0; padding:12px 14px; background:linear-gradient(180deg, transparent, rgba(2,6,23,.82)); font-weight:600}
+
+    .arrow{position:absolute; top:50%; transform:translateY(-50%); z-index:2; border:none; background:rgba(2,6,23,.6); color:#fff;
+      width:44px; height:44px; border-radius:12px; display:grid; place-items:center; cursor:pointer; backdrop-filter: blur(6px);
+      border:1px solid rgba(255,255,255,.14); transition:transform .2s ease, background .2s ease}
+    .arrow:hover{transform:translateY(-50%) scale(1.05); background:rgba(2,6,23,.8)}
+    .arrow.left{left:8px}
+    .arrow.right{right:8px}
+
+    /* Remerciements */
+    .thanks{
+      background:
+        radial-gradient(80% 60% at 20% 20%, rgba(34,211,238,.08), transparent 60%),
+        radial-gradient(70% 60% at 80% 40%, rgba(167,139,250,.10), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:24px; padding:28px; text-align:center;
+    }
+    .thanks h2{margin:0 0 8px; font-size: clamp(22px, 4vw, 34px)}
+    .thanks p{margin:0; color:var(--muted)}
+
+    /* Reveal animation */
+    .reveal{opacity:0; transform:translateY(10px); filter:blur(2px)}
+    .reveal.in{opacity:1; transform:none; filter:none; transition: opacity .6s ease, transform .6s ease, filter .6s ease}
+
+    /* Footer */
+    footer{padding:30px 0; color:#9aa3b2; text-align:center; font-size:14px}
+
+    /* Responsive */
+    @media (max-width: 860px){
+      .hero{grid-template-columns:1fr; gap:18px}
+    }
+
+    /* Accessibilité : respecte la réduction de mouvement */
+    @media (prefers-reduced-motion: reduce){
+      .logo, .glow, .reveal.in{animation:none !important; transition:none !important}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <span>Colonie de Vacances</span>
+      </div>
+      <nav>
+        <a class="cta" href="#galerie">Nos moments</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Introduction / Hero -->
+  <main class="container section">
+    <div class="hero">
+      <div>
+        <span class="badge">Été 2025 • EBITECHS</span>
+        <h1 class="reveal">Aventure, amitié et découverte</h1>
+        <p class="lead reveal" style="transition-delay:.08s">Nous somme ravi d'avoir passer ces quelque temps avec vous ici a EBITECHS. Parceque nous avons passer des bons moment ensemble malgré les malaises et les confors. <br>Nous avons faits passé 1 mois et une semaine et dans ces 1 mois et une semaine nous avons recontré des nouvelles personnes aussi exceptionnel et plein d'amour.</p>
+        <div class="reveal" style="transition-delay:.16s; margin-top:16px">
+          <a class="cta" href="#galerie">Voir la galerie →</a>
+        </div>
+      </div>
+      <div class="hero-card reveal" aria-hidden="true" style="transition-delay:.1s">
+        <div class="glow"></div>
+        <img src="logo_large_small_small.png" alt="" class="logooo">
+      </div>
+    </div>
+  </main>
+
+  <!-- Galerie horizontale -->
+  <section id="galerie" class="section">
+    <div class="container">
+      <div class="center">
+        <h2 class="reveal">Nos moments forts</h2>
+        <p class="lead reveal" style="transition-delay:.08s">Faites défiler horizontalement pour découvrir quelques souvenirs ✨</p>
+      </div>
+
+      <div class="scroller-wrap reveal" style="transition-delay:.12s">
+        <button class="arrow left" aria-label="Défiler à gauche" title="Gauche">❮</button>
+        <div class="scroller" role="list" aria-label="Galerie de photos">
+          <!-- Remplace les src par tes propres images si tu veux -->
+          <article class="card" role="listitem">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="Jeux en plein air" />
+            <span class="tag">Jeux</span>
+            <div class="caption">Grand jeu d'orientation</div>
+          </article>
+          <article class="card" role="listitem">
+            <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1200&auto=format&fit=crop" alt="Atelier créatif" />
+            <span class="tag">Atelier</span>
+            <div class="caption">Peinture & créativité</div>
+          </article>
+          <article class="card" role="listitem">
+            <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=1200&auto=format&fit=crop" alt="Activité aquatique" />
+            <span class="tag">Aqua</span>
+            <div class="caption">Jeux d'eau</div>
+          </article>
+          <article class="card" role="listitem">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop" alt="Soirée feu de camp" />
+            <span class="tag">Soirée</span>
+            <div class="caption">Feu de camp</div>
+          </article>
+        </div>
+        <button class="arrow right" aria-label="Défiler à droite" title="Droite">❯</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Remerciements -->
+  <section class="section">
+    <div class="container">
+      <div class="thanks reveal">
+        <h2>❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️</h2>
+        <p>Notre colonie à Ebitechs s’est construite sur l’anglais et la technologie, où chaque jour nous empruntons les chemins de l’innovation et de la communication pour explorer, apprendre et créer ensemble; autour des outils numériques, des échanges en anglais et des projets collaboratifs, nous avons tissé des liens solides et découvert que la curiosité est le moteur qui transforme les idées en réalisations concrètes, tout en ressentant la gratitude envers notre coach pour sa guidance précieuse, envers les autorités de l’école pour leur soutien et leur confiance, et envers chacun d’entre nous pour l’esprit d’aventure qui fait avancer cette expérience unique.</p> 
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Colonie de Vacances EBITECHS • Fait avec enthousiasme</div>
+  </footer>
+
+  <script>
+    // Année dynamique
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Apparition au scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} })
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Scroller contrôles
+    const wrap = document.querySelector('.scroller-wrap');
+    const scroller = wrap.querySelector('.scroller');
+    const left = wrap.querySelector('.left');
+    const right = wrap.querySelector('.right');
+
+    const scrollByAmount = () => Math.min(380, Math.max(260, scroller.clientWidth * 0.72));
+
+    left.addEventListener('click', ()=> scroller.scrollBy({left: -scrollByAmount(), behavior:'smooth'}));
+    right.addEventListener('click', ()=> scroller.scrollBy({left:  scrollByAmount(), behavior:'smooth'}));
+
+    // Drag to scroll (desktop)
+    let isDown=false, startX, scrollLeft;
+    scroller.addEventListener('mousedown', (e)=>{ isDown=true; scroller.classList.add('drag'); startX=e.pageX - scroller.offsetLeft; scrollLeft=scroller.scrollLeft; });
+    scroller.addEventListener('mouseleave', ()=>{ isDown=false; scroller.classList.remove('drag'); });
+    scroller.addEventListener('mouseup', ()=>{ isDown=false; scroller.classList.remove('drag'); });
+    scroller.addEventListener('mousemove', (e)=>{ if(!isDown) return; e.preventDefault(); const x=e.pageX - scroller.offsetLeft; const walk=(x-startX)*1.2; scroller.scrollLeft = scrollLeft - walk; });
+
+    // Accessibilité clavier
+    scroller.addEventListener('keydown', (e)=>{
+      if(e.key==='ArrowRight'){ scroller.scrollBy({left: scrollByAmount(), behavior:'smooth'}); }
+      if(e.key==='ArrowLeft'){ scroller.scrollBy({left: -scrollByAmount(), behavior:'smooth'}); }
+    });
+  </script>
+</body>
+</html>
